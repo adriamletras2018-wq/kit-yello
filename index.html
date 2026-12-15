@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Yello 2027</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFD23C;--k:#111;--cr:#F0EBDC;--bg:#F5F5F5;--mut:#6b6b6b;--line:#e4ddcb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--k);font:16px/1.5 Poppins,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+.top{padding:18px 22px 10px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:30px}
+.prog{display:flex;gap:5px;flex:1;max-width:170px;margin-left:18px}
+.prog i{flex:1;height:5px;border-radius:5px;background:#eee;transition:background .3s}
+.prog i.on{background:var(--k)}
+.step{display:none;padding:14px 22px 28px;flex:1;animation:in .35s ease}
+.step.on{display:flex;flex-direction:column}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eye{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#a07a12}
+h1{font-size:38px;font-weight:300;line-height:1.05;letter-spacing:-.02em;margin:8px 0 12px}h1 b{font-weight:700}
+h2{font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:6px 0 6px}
+.lead{color:var(--mut);font-size:15px;margin-bottom:18px}
+label.f{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:0;border-radius:14px;background:var(--cr);color:var(--k);outline:none}
+input:focus,select:focus{box-shadow:0 0 0 3px var(--y)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.err{color:#b42318;font-size:13px;margin-top:6px;min-height:0}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;padding:16px;border-radius:18px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.opt svg{width:44px;height:44px;flex:none}
+.opt b{display:block;font-size:16px;font-weight:600}.opt span{font-size:13px;color:var(--mut);line-height:1.4;display:block}
+.opt.sel{border-color:var(--k);background:#FFF8DD}
+.opt .pr{margin-left:auto;text-align:right;flex:none}.opt .pr b{font-size:17px}.opt .pr span{font-size:12px}
+.photo{margin-top:10px;border-radius:22px;background:var(--cr);aspect-ratio:4/5;max-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:pointer;border:2px dashed #cfc6ad}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.photo.has img{display:block}.photo.has .ph{display:none}.photo.has{border:0}
+.ph{text-align:center;color:#5e5741;font-size:14px;padding:20px}
+.ph svg{width:54px;height:54px;display:block;margin:0 auto 10px}
+.tips{font-size:13px;color:var(--mut);margin-top:10px}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:#111;margin-top:1px}
+.btns{margin-top:auto;padding-top:24px;display:flex;gap:10px}
+.btn{flex:1;font:inherit;font-weight:600;font-size:16px;border:0;border-radius:16px;padding:16px;cursor:pointer;background:var(--k);color:#fff}
+.btn.y{background:var(--y);color:var(--k)}
+.btn.gh{flex:none;background:transparent;color:var(--k);padding:16px 10px}
+.btn:disabled{opacity:.5}
+.hero{background:var(--k);color:#fff;margin:-14px -22px 22px;padding:30px 22px 34px;position:relative;overflow:hidden}
+.hero .eye{color:var(--y)}
+.hero p{color:#d6d6d6;font-size:15px;max-width:250px;position:relative}
+.hero h1{position:relative}
+.ov{position:absolute;border-radius:50%}
+.kit{display:grid;gap:12px;margin-bottom:6px}
+.kit div{display:flex;gap:12px;align-items:center;font-size:15px}
+.kit svg{width:34px;height:34px;flex:none}
+.note{background:#FFF8DD;border-radius:16px;padding:14px 16px;font-size:14px;margin-top:16px}
+.rv{display:grid;gap:2px;margin-top:6px}
+.rv div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rv dt{color:var(--mut)}.rv dd{font-weight:500;word-break:break-word}
+.done{text-align:center;justify-content:center}
+.termo{background:#F7F5EF;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:13px;line-height:1.5;color:#333}.termo b{display:block;font-size:14px;margin-bottom:6px;color:#111}.termo p+p{margin-top:6px}
+.done .big{width:120px;height:120px;margin:10px auto 20px}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<div class="top"><img alt="Yello School" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FtYWRhXzEiIGRhdGEtbmFtZT0iQ2FtYWRhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4NC45MSAzMTQuNCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogIzExMTsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBmaWxsOiAjZmZkMjNjOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIzMi40OSwyMzIuNzljLTcuMjUtLjk5LTExLjI3LTIuMDQtMTEuMjctNC4xNnMzLjgtMy40NSw5LjE1LTMuNDUsOS4zNywxLjc2LDkuMzcsNC4xNWg2LjI3YzAtNi44My02LjU1LTExLjk3LTE1LjYzLTExLjk3LTguNDUsMC0xNS40MiwzLjk0LTE1LjQyLDEwLjk5LDAsNi41NSw2LjA2LDkuODYsMTMuOTQsMTAuODUsNy4xOC45MiwxMS40OCwxLjksMTEuNDgsNC4yMiwwLDIuMTgtNC4wMSwzLjczLTkuODYsMy43M3MtMTAtMS45Ny0xMC00LjY1aC02LjJjMCw3LjA0LDYuNzYsMTIuNDcsMTYuMTMsMTIuNDdzMTYuMi00LjE1LDE2LjItMTEuNDFjMC02Ljc2LTYuNDgtOS43OS0xNC4xNS0xMC43N1oiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI2Ny43LDIyNS42N2M1LjQyLDAsMTAsMi41MywxMS45LDYuMjdoNi43NmMtMS44My04LjUyLTkuMy0xNC41OC0xOC42Ni0xNC41OC0xMC45OCwwLTE5LjIyLDguMS0xOS4yMiwxOC44czguMjQsMTguOCwxOS4yMiwxOC44YzkuMzcsMCwxNi44My02LjA2LDE4LjY2LTE0LjU4aC02Ljc2Yy0xLjksMy43My02LjQ4LDYuMjctMTEuOSw2LjI3LTcuMzIsMC0xMi43NS00LjUxLTEyLjc1LTEwLjQ5czUuNDItMTAuNDksMTIuNzUtMTAuNDlaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMTAuMjQsMjE3LjM2Yy02LjI3LDAtMTEuMDUsMy4xNy0xMy43Myw4Ljg3di0yMi44MmgtNi4yN3Y1MC43aDYuMjd2LTE5Ljg2YzAtNS4yMSw0LjQ0LTguNTksMTEuMTMtOC41OXMxMC42MywzLjMxLDEwLjYzLDguNDV2MjBoNi4ydi0yMi42MWMwLTguNTItNS43LTE0LjE1LTE0LjIzLTE0LjE1WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzQ3LjIxLDIxNy4zNmMtMTAuOTksMC0xOS4yMyw4LjEtMTkuMjMsMTguOHM4LjI0LDE4LjgsMTkuMjMsMTguOCwxOS4yMi04LjEsMTkuMjItMTguOC04LjMxLTE4LjgtMTkuMjItMTguOFpNMzQ3LjIxLDI0Ni42NmMtNy4zMywwLTEyLjc1LTQuNTEtMTIuNzUtMTAuNDlzNS40Mi0xMC40OSwxMi43NS0xMC40OSwxMi43NSw0LjUxLDEyLjc1LDEwLjQ5LTUuNDIsMTAuNDktMTIuNzUsMTAuNDlaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zODcuNTYsMjE3LjM2Yy0xMC45OSwwLTE5LjIzLDguMS0xOS4yMywxOC44czguMjQsMTguOCwxOS4yMywxOC44LDE5LjIyLTguMSwxOS4yMi0xOC44LTguMzEtMTguOC0xOS4yMi0xOC44Wk0zODcuNTYsMjQ2LjY2Yy03LjMzLDAtMTIuNzUtNC41MS0xMi43NS0xMC40OXM1LjQyLTEwLjQ5LDEyLjc1LTEwLjQ5LDEyLjc1LDQuNTEsMTIuNzUsMTAuNDktNS40MiwxMC40OS0xMi43NSwxMC40OVoiLz4KICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDEwLjg3IiB5PSIyMDMuNDIiIHdpZHRoPSI2LjI3IiBoZWlnaHQ9IjUwLjciLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zOTQuMjMsMTIwLjg1Yy0yMy40MSwwLTM5LjQ4LDE3LjM2LTQwLjY0LDM5LjE5LTcuNjEsMTIuNzctMTcuODEsMjEuMzYtMzEuNjcsMjEuMzYtMTEuOTMsMC0yMS40MS02LjY3LTIxLjc2LTIyLjQ3LDM2LjE2LTE0LjM5LDU2LjY5LTQ1LjI4LDU2LjY5LTYzLjUzLS4xOC0xNC41Ny0xMS4yMy0yMy4zNC0yNC40LTIzLjM0LTI3LjAzLDAtNDIuMywyNi44NS00Ni44Niw3MC41NWwtLjg4LDkuODNjLS4yNCwyLjE2LS4zNSw0LjIzLS4zNiw2LjI0LTcuNjksMTMuNTItMTguMTEsMjIuNzItMzIuNDYsMjIuNzItMTEuOTMsMC0yMS40MS02LjY3LTIxLjc2LTIyLjQ3LDM2LjE2LTE0LjM5LDU2LjY5LTQ1LjI4LDU2LjY5LTYzLjUzLS4xOC0xNC41Ny0xMS4yMy0yMy4zNC0yNC40LTIzLjM0LTI3LjAzLDAtNDIuMywyNi44NS00Ni44Niw3MC41NWwtLjg4LDkuODNjLS4yNCwyLjE4LS4zNSw0LjI4LS4zNiw2LjMxLTguMjYsMTYuMzItMjAuODgsMjIuNjUtMzMuMzMsMjIuNjUtMTAuODgsMC0xOC45Ni00LjIxLTIyLjY0LTExLjU4LDI4LjYxLTMuODYsNDAuNzItMTcuMzgsNDAuNzItMjkuODQtLjE4LTkuODMtNy45LTE5LjMxLTIyLjk5LTE5LjMxLTIzLjM0LDAtMzYuMzMsMjAuMzYtMzYuMzMsNDAuMDItLjE4LDIxLjU5LDE1LjI3LDM0LjQsMzkuMzEsMzQuNCwxNS44NSwwLDI5LjA2LTYuMTgsMzguODktMTguMiw1LjUzLDExLjc2LDE3LjA0LDE4LjIsMzIuMDIsMTguMiwxNi4yOCwwLDI5LjA2LTcuNzUsMzcuOTMtMTguMzYsNS41MSwxMS44NiwxNy4wNCwxOC4zNiwzMi4wOSwxOC4zNnMyOC4wOC03LjE3LDM2LjktMTcuMTZjNS4wNiwxMC4yNywxNS41LDE2Ljk5LDI5LjA5LDE2Ljk5LDIzLjY5LDAsMzkuNjYtMTguMjUsMzkuNDktNDIuNjUtLjM1LTE4Ljc4LTEyLjExLTMxLjQyLTMxLjI0LTMxLjQyWk0zMzEuMjMsODYuMDljNi4xNCwwLDkuMTMsMy44Niw5LjEzLDkuODMsMCwxMS4wNi0xMi42NCwzMy43LTM4LjQ0LDQ2Ljg2LDQuMzktMzMuMzUsMTUuMjctNTYuNjksMjkuMzEtNTYuNjlaTTI2MS4yLDg2LjA5YzYuMTQsMCw5LjEzLDMuODYsOS4xMyw5LjgzLDAsMTEuMDYtMTIuNjQsMzMuNy0zOC40NCw0Ni44Niw0LjM5LTMzLjM1LDE1LjI3LTU2LjY5LDI5LjMxLTU2LjY5Wk0xNzUuOSwxMzQuMDFjNC43NC4xOCw3LjU1LDIuOTgsNy41NSw2Ljg0LDAsNy4yLTguNzgsMTYuMTUtMjcuMzgsMTcuNTUuNTMtMTIuODEsOC45NS0yNC40LDE5LjgzLTI0LjRaTTM4Ni4zNCwxODEuMzljLTEwLjM2LDAtMTYuMTUtNy45LTE2LjE1LTE4Ljc4LDAtMTQuNTcsOC42LTI4LjI2LDIyLjQ3LTI4LjI2LDEwLjM2LDAsMTUuOTcsNy45LDE2LjE1LDE4LjI1LjE3LDE2LjE1LTkuMywyOC43OC0yMi40NiwyOC43OFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTE0OS4xNCw1OS45MmMtOS40OC00LjE5LTI5LjEyLDE4Ljg5LTQ2LjU3LDUzLjQxLTEuMjYtNC4xOC0yLjkyLTguNTUtNC45OS0xMi45NC05LjU3LTIwLjM1LTI0LjExLTMzLjY2LTMyLjQ3LTI5LjczLTguMzYsMy45My03LjM3LDIzLjYyLDIuMiw0My45Nyw2LjMsMTMuMzksMTQuNzQsMjMuNzIsMjIuMTYsMjguMTEtMTQuMzksMzcuMDItMTguNTUsNjguMTEtOC45LDcyLjM4LDEwLjg0LDQuNzksMzQuOTctMjYuMDcsNTMuOTEtNjguOTMsMTguOTQtNDIuODYsMjUuNS04MS40OCwxNC42Ni04Ni4yN1oiLz4KICA8L2c+Cjwvc3ZnPg=="><div class="prog" id="prog"></div></div>
+
+<section class="step on" data-s="0">
+<div class="hero"><div class="ov" style="background:var(--y);width:150px;height:260px;right:-70px;top:-50px"></div><div class="ov" style="background:#2a2a2a;width:30px;height:66px;right:84px;top:-22px"></div>
+<div class="eye">Kit Yello 2027</div><h1>Seu kit está<br><b>chegando.</b></h1><p>Em fevereiro, junto com o novo portal da Yello, você recebe em casa um material feito só para você.</p></div>
+<div class="kit">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><path d="M4 4.5h7a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z" fill="#FFD23C"/><path d="M20 4.5h-7v15.5a2 2 0 0 1 2-2h5z"/></svg><span><b>Livro didático personalizado</b> com a sua foto e o seu nome</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2" fill="#FFD23C"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg><span><b>Guia de bolso</b> do seu objetivo: viagem, trabalho ou dia a dia</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1" fill="#FFD23C"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3.5-5.5-3-5-1s3 1 5 1c2 0 4.5 1 5-1s-3-2.5-5 1"/></svg><span><b>E mais surpresas</b> da Yello</span></div>
+</div>
+<p class="lead" style="margin-top:14px">Leva 2 minutos. Tenha uma foto sua por perto.</p>
+<div class="note"><b>Responda até 10 de janeiro</b> para garantir o seu kit em fevereiro.</div>
+<div class="btns"><button class="btn y" data-next>Começar</button></div>
+</section>
+
+<section class="step" data-s="1">
+<div class="eye">Sobre você</div><h2>Como seu nome vai sair no livro?</h2>
+<label class="f" for="nome">Nome completo</label><input id="nome" type="text" autocomplete="name" placeholder="Ana Beatriz Souza">
+<label class="f" for="whats">WhatsApp</label><input id="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(79) 99999-9999">
+<label class="f" for="email">E-mail <small>(opcional)</small></label><input id="email" type="email" autocomplete="email" placeholder="ana@gmail.com">
+<div class="err" id="e1"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
+</section>
+
+<section class="step" data-s="2">
+<div class="eye">Seu objetivo</div><h2>Para que você quer o inglês agora?</h2><p class="lead">Escolha o principal. Seu formulário de boas-vindas e o guia de bolso seguem essa escolha.</p>
+<div class="opts" data-g="objetivo">
+<button class="opt" data-v="Yello Abroad (Viagem)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"><path d="M21 4.5c-.8-.8-2.2-.7-3 .1L14.3 8.3 5.5 5.6 3.8 7.3l7 4.3-3.4 3.5-2.7-.4-1.4 1.4 3.4 1.8 1.8 3.4 1.4-1.4-.4-2.7 3.5-3.4 4.3 7 1.7-1.7-2.7-8.8 3.7-3.7c.8-.8.9-2.2.1-3z" fill="#FFD23C"/></svg><div><b>Yello Abroad</b><span>Viajar, morar ou estudar fora</span></div></button>
+<button class="opt" data-v="Yello Career (Trabalho)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" fill="#FFD23C"/><path d="M9 7V5h6v2M3 12h18"/></svg><div><b>Yello Career</b><span>Trabalho, reuniões, entrevistas, carreira</span></div></button>
+<button class="opt" data-v="Yello Life (Dia a dia)"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2" fill="#FFD23C"/><rect x="16.5" y="14" width="5" height="7" rx="2" fill="#FFD23C"/></svg><div><b>Yello Life</b><span>Séries, música, games, conversar com gente do mundo</span></div></button>
+</div><div class="err" id="e2"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
+</section>
+
+<section class="step" data-s="3">
+<div class="eye">Sua foto</div><h2>A foto da capa interna do seu livro</h2>
+<div class="photo" id="pbox" role="button" tabindex="0" aria-label="Escolher foto"><img id="pimg" alt="Prévia da sua foto"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"><path d="M3 8h4l1.5-2.5h7L17 8h4v11H3z" fill="#FFD23C"/><circle cx="12" cy="13.2" r="3.6" fill="#fff"/></svg>Toque para escolher ou tirar uma foto</div></div>
+<input id="pfile" type="file" accept="image/*" hidden>
+<p class="tips">Rosto bem iluminado, de frente, fundo simples. Pode ser selfie.</p>
+<label class="check"><input type="checkbox" id="aut"><span>Autorizo a Yello School a usar minha foto e meu nome no meu material didático, e a guardar meus dados deste formulário só para produzir e entregar o meu kit.</span></label>
+<div class="err" id="e3"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
+</section>
+
+<section class="step" data-s="4">
+<div class="eye">Entrega</div><h2>Para onde enviamos o seu kit?</h2>
+<label class="f" for="cep">CEP</label><input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="49000-000" maxlength="9">
+<label class="f" for="rua">Rua</label><input id="rua" type="text" autocomplete="address-line1">
+<div class="row"><div><label class="f" for="numero">Número</label><input id="numero" type="text" inputmode="numeric"></div><div><label class="f" for="compl">Complemento</label><input id="compl" type="text" placeholder="Apto 101"></div></div>
+<label class="f" for="bairro">Bairro</label><input id="bairro" type="text">
+<div class="row3"><div><label class="f" for="cidade">Cidade</label><input id="cidade" type="text" autocomplete="address-level2"></div><div><label class="f" for="uf">UF</label><input id="uf" type="text" maxlength="2" autocomplete="address-level1"></div></div>
+<div class="err" id="e4"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
+</section>
+
+<section class="step" data-s="5">
+<div class="eye">Pagamento</div><h2>Como você prefere pagar o kit?</h2><p class="lead">Valor do kit: R$ 200. Todos os pagamentos começam em fevereiro.</p>
+<div class="opts" data-g="pagamento">
+<button class="opt" data-v="Boleto junto com a mensalidade" data-p="6"><div><b>Junto com a mensalidade</b><span>Diluído no boleto que você já recebe</span></div><div class="pr"><b>6× R$ 33,33</b><span>no boleto</span></div></button>
+<button class="opt" data-v="Cartão de crédito" data-p="12"><div><b>Cartão de crédito</b><span>Em até 12× de R$ 16,67, sem juros</span></div><div class="pr"><b>até 12×</b><span>sem juros</span></div></button>
+<button class="opt" data-v="Pix à vista" data-p="1"><div><b>Pix à vista</b><span>Paga uma vez e pronto</span></div><div class="pr"><b>R$ 200</b><span>em fevereiro</span></div></button>
+</div>
+<div id="parcBox" style="display:none"><label class="f" for="parc">Número de parcelas no cartão</label><select id="parc"></select></div>
+<div class="err" id="e5"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
+</section>
+
+<section class="step" data-s="6">
+<div class="eye">Kit grátis</div><h2>Indique alguém e ganhe o seu kit</h2>
+<div class="note">Se a pessoa que você indicar fechar matrícula na Yello, o seu kit sai <b>grátis</b>.</div>
+<label class="f" for="indNome">Nome de quem você indica <small>(opcional)</small></label><input id="indNome" type="text">
+<label class="f" for="indWhats">WhatsApp dessa pessoa <small>(opcional)</small></label><input id="indWhats" type="tel" inputmode="tel" placeholder="(79) 99999-9999">
+<div class="err" id="e6"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Revisar</button></div>
+</section>
+
+<section class="step" data-s="7">
+<div class="eye">Quase lá</div><h2>Confira antes de enviar</h2>
+<dl class="rv" id="rv"></dl>
+<div class="termo"><b>Termo de compra do Kit Yello 2027</b>
+<p>Estou comprando o Kit Yello 2027 por R$ 200,00, na forma de pagamento que escolhi acima, com início em fevereiro de 2027.</p>
+<p>O kit é um produto separado do meu pacote de aulas. Se eu cancelar, trancar ou encerrar as aulas, continuo responsável pelas parcelas restantes do kit, que seguem sendo cobradas até a quitação.</p>
+<p>O kit é personalizado com o meu nome e a minha foto. Depois de produzido, não pode ser trocado nem devolvido, exceto em caso de defeito.</p></div>
+<label class="check"><input type="checkbox" id="aceite"><span>Li e aceito o termo de compra do Kit Yello 2027.</span></label>
+<div class="err" id="e7"></div>
+<div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn y" id="send">Reservar meu kit</button></div>
+</section>
+
+<section class="step done" data-s="8">
+<svg class="big" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="44" ry="56" fill="#FFD23C"/><path d="M40 62l14 14 28-30" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 style="font-size:34px">Kit <b>reservado!</b></h1>
+<p class="lead" id="doneMsg">Obrigado! Em fevereiro o seu kit chega com tudo pronto para você.</p>
+</section>
+</div>
+
+<script>
+{
+const EXEC='https://script.google.com/macros/s/AKfycbxL8F7MmOKgd44bTsEP0s79jea7WiZTZ2siJP3gnwhXii7cx3Kz6l1AlUbCIjb2H3EXhQ/exec';
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')];const N=7;let cur=0;const D={objetivo:'',pagamento:'',parcelas:1,foto:''};
+$('prog').innerHTML='<i></i>'.repeat(N);
+function show(i){steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===i));cur=i;
+[...$('prog').children].forEach((x,k)=>x.classList.toggle('on',k<i));$('prog').style.visibility=(i===0||i===8)?'hidden':'visible';window.scrollTo(0,0)}
+const err=(n,m)=>{$('e'+n).textContent=m||'';return !m};
+const v=id=>$(id).value.trim();
+const digits=s=>s.replace(/\D/g,'');
+function check(i){
+if(i===1){if(v('nome').split(/\s+/).length<2)return err(1,'Escreva seu nome completo, com sobrenome.');if(digits(v('whats')).length<10)return err(1,'Confira o WhatsApp com DDD.');if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email')))return err(1,'Confira o e-mail.');return err(1)}
+if(i===2)return D.objetivo?err(2):err(2,'Escolha um objetivo.');
+if(i===3){if(!D.foto)return err(3,'Escolha uma foto para continuar.');if(!$('aut').checked)return err(3,'Marque a autorização para usarmos a foto no seu livro.');return err(3)}
+if(i===4){if(digits(v('cep')).length!==8)return err(4,'Confira o CEP.');for(const k of ['rua','numero','bairro','cidade'])if(!v(k))return err(4,'Preencha rua, número, bairro e cidade.');if(v('uf').length!==2)return err(4,'Use a sigla do estado, como SE.');return err(4)}
+if(i===5){if(!D.pagamento)return err(5,'Escolha uma forma de pagamento.');return err(5)}
+if(i===6){const w=digits(v('indWhats'));if(w&&w.length<10)return err(6,'Confira o WhatsApp com DDD, ou deixe em branco.');return err(6)}
+return true}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-next]'),b=e.target.closest('[data-back]');
+if(n){if(check(cur)){if(cur===6)review();show(cur+1)}}if(b)show(Math.max(0,cur-1));
+const o=e.target.closest('.opt');if(o){const g=o.parentElement.dataset.g;o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));D[g]=o.dataset.v;
+if(g==='pagamento'){const card=o.dataset.p==='12';$('parcBox').style.display=card?'block':'none';D.parcelas=card?+$('parc').value:+o.dataset.p}}});
+$('parc').innerHTML=Array.from({length:12},(_,k)=>`<option value="${k+1}"${k===11?' selected':''}>${k+1}× de R$ ${(200/(k+1)).toFixed(2).replace('.',',')} sem juros</option>`).join('');
+$('parc').addEventListener('change',()=>{D.parcelas=+$('parc').value});
+$('whats').addEventListener('input',e=>e.target.value=fone(e.target.value));$('indWhats').addEventListener('input',e=>e.target.value=fone(e.target.value));
+function fone(s){s=digits(s).slice(0,11);if(s.length<3)return s;if(s.length<8)return `(${s.slice(0,2)}) ${s.slice(2)}`;return `(${s.slice(0,2)}) ${s.slice(2,s.length-4)}-${s.slice(-4)}`}
+$('cep').addEventListener('input',e=>{let s=digits(e.target.value).slice(0,8);e.target.value=s.length>5?s.slice(0,5)+'-'+s.slice(5):s;
+if(s.length===8)fetch('https://viacep.com.br/ws/'+s+'/json/').then(r=>r.json()).then(j=>{if(j.erro)return;if(!v('rua'))$('rua').value=j.logradouro||'';if(!v('bairro'))$('bairro').value=j.bairro||'';$('cidade').value=j.localidade||v('cidade');$('uf').value=j.uf||v('uf');$('numero').focus()}).catch(()=>{})});
+$('uf').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,''));
+$('pbox').addEventListener('click',()=>$('pfile').click());$('pbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pfile').click()}});
+$('pfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;err(3,'Preparando a foto…');const img=new Image();const u=URL.createObjectURL(f);
+img.onload=()=>{const M=3000,s=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);D.foto=c.toDataURL('image/jpeg',0.93);$('pimg').src=D.foto;$('pbox').classList.add('has');URL.revokeObjectURL(u);err(3)};
+img.onerror=()=>err(3,'Não consegui abrir essa imagem. Tente outra foto (JPG ou PNG).');img.src=u});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pagTxt(){if(D.pagamento==='Cartão de crédito')return `Cartão, ${D.parcelas}× de R$ ${(200/D.parcelas).toFixed(2).replace('.',',')} sem juros`;if(D.pagamento==='Pix à vista')return 'Pix à vista, R$ 200';return 'Boleto, 6× de R$ 33,33 com a mensalidade'}
+function review(){const r=[['Nome',v('nome')],['WhatsApp',v('whats')],['Objetivo',D.objetivo],['Foto','Enviada, com autorização'],['Endereço',`${v('rua')}, ${v('numero')}${v('compl')?' · '+v('compl'):''} · ${v('bairro')} · ${v('cidade')}/${v('uf')} · ${v('cep')}`],['Pagamento',pagTxt()],['Indicação',v('indNome')?`${v('indNome')} · ${v('indWhats')}`:'Nenhuma']];
+$('rv').innerHTML=r.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
+$('send').addEventListener('click',()=>{if(!$('aceite').checked){err(7,'Para reservar, marque que leu e aceita o termo.');return}const b=$('send');b.disabled=true;b.innerHTML='<span class="spin"></span>Enviando…';err(7);
+const payload={nome:v('nome'),whats:v('whats'),email:v('email'),objetivo:D.objetivo,foto:D.foto,autoriza:$('aut').checked,cep:v('cep'),rua:v('rua'),numero:v('numero'),compl:v('compl'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),pagamento:D.pagamento,parcelas:D.pagamento==='Boleto junto com a mensalidade'?6:D.parcelas,indNome:v('indNome'),indWhats:v('indWhats'),aceite:$('aceite').checked};
+const fail=()=>{b.disabled=false;b.textContent='Reservar meu kit';err(7,'Não consegui enviar. Confira sua internet e toque de novo.')};
+const ok=()=>{$('doneMsg').textContent=`Obrigado, ${v('nome').split(' ')[0]}! Em fevereiro o seu kit chega com tudo pronto para você.`;show(8)};
+if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(ok).withFailureHandler(fail).enviar(payload)}else{fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>j&&j.ok?ok():fail()).catch(fail)}});
+show(0);
+}
+</script></body></html>
