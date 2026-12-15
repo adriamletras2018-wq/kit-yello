@@ -123,11 +123,11 @@ input:focus,select:focus{box-shadow:0 0 0 3px var(--y)}
 <section class="step" data-s="5">
 <div class="eye">Pagamento</div><h2>Como você prefere pagar o kit?</h2><p class="lead">Valor do kit: R$ 200. Todos os pagamentos começam em fevereiro.</p>
 <div class="opts" data-g="pagamento">
-<button class="opt" data-v="Boleto junto com a mensalidade" data-p="6"><div><b>Junto com a mensalidade</b><span>Diluído no boleto que você já recebe</span></div><div class="pr"><b>6× R$ 33,33</b><span>no boleto</span></div></button>
+<button class="opt" data-v="Boleto junto com a mensalidade" data-p="12"><div><b>Boleto junto com a mensalidade</b><span>Em até 12× de R$ 16,67, no boleto que você já recebe</span></div><div class="pr"><b>até 12×</b><span>no boleto</span></div></button>
 <button class="opt" data-v="Cartão de crédito" data-p="12"><div><b>Cartão de crédito</b><span>Em até 12× de R$ 16,67, sem juros</span></div><div class="pr"><b>até 12×</b><span>sem juros</span></div></button>
 <button class="opt" data-v="Pix à vista" data-p="1"><div><b>Pix à vista</b><span>Paga uma vez e pronto</span></div><div class="pr"><b>R$ 200</b><span>em fevereiro</span></div></button>
 </div>
-<div id="parcBox" style="display:none"><label class="f" for="parc">Número de parcelas no cartão</label><select id="parc"></select></div>
+<div id="parcBox" style="display:none"><label class="f" for="parc" id="parcLbl">Número de parcelas</label><select id="parc"></select></div>
 <div class="err" id="e5"></div>
 <div class="btns"><button class="btn gh" data-back>Voltar</button><button class="btn" data-next>Continuar</button></div>
 </section>
@@ -182,7 +182,7 @@ return true}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-next]'),b=e.target.closest('[data-back]');
 if(n){if(check(cur)){if(cur===6)review();show(cur+1)}}if(b)show(Math.max(0,cur-1));
 const o=e.target.closest('.opt');if(o){const g=o.parentElement.dataset.g;o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));D[g]=o.dataset.v;
-if(g==='pagamento'){const card=o.dataset.p==='12';$('parcBox').style.display=card?'block':'none';D.parcelas=card?+$('parc').value:+o.dataset.p}}});
+if(g==='pagamento'){const card=o.dataset.p==='12';$('parcBox').style.display=card?'block':'none';if(card)$('parcLbl').textContent=D.pagamento==='Cartão de crédito'?'Número de parcelas no cartão':'Número de parcelas no boleto';D.parcelas=card?+$('parc').value:+o.dataset.p}}});
 $('parc').innerHTML=Array.from({length:12},(_,k)=>`<option value="${k+1}"${k===11?' selected':''}>${k+1}× de R$ ${(200/(k+1)).toFixed(2).replace('.',',')} sem juros</option>`).join('');
 $('parc').addEventListener('change',()=>{D.parcelas=+$('parc').value});
 $('whats').addEventListener('input',e=>e.target.value=fone(e.target.value));$('indWhats').addEventListener('input',e=>e.target.value=fone(e.target.value));
@@ -196,11 +196,11 @@ img.onload=()=>{const M=3000,s=Math.min(1,M/Math.max(img.width,img.height));cons
 c.getContext('2d').drawImage(img,0,0,c.width,c.height);D.foto=c.toDataURL('image/jpeg',0.93);$('pimg').src=D.foto;$('pbox').classList.add('has');URL.revokeObjectURL(u);err(3)};
 img.onerror=()=>err(3,'Não consegui abrir essa imagem. Tente outra foto (JPG ou PNG).');img.src=u});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function pagTxt(){if(D.pagamento==='Cartão de crédito')return `Cartão, ${D.parcelas}× de R$ ${(200/D.parcelas).toFixed(2).replace('.',',')} sem juros`;if(D.pagamento==='Pix à vista')return 'Pix à vista, R$ 200';return 'Boleto, 6× de R$ 33,33 com a mensalidade'}
+function pagTxt(){if(D.pagamento==='Cartão de crédito')return `Cartão, ${D.parcelas}× de R$ ${(200/D.parcelas).toFixed(2).replace('.',',')} sem juros`;if(D.pagamento==='Pix à vista')return 'Pix à vista, R$ 200';return `Boleto com a mensalidade, ${D.parcelas}× de R$ ${(200/D.parcelas).toFixed(2).replace('.',',')}`}
 function review(){const r=[['Nome',v('nome')],['WhatsApp',v('whats')],['Objetivo',D.objetivo],['Foto','Enviada, com autorização'],['Endereço',`${v('rua')}, ${v('numero')}${v('compl')?' · '+v('compl'):''} · ${v('bairro')} · ${v('cidade')}/${v('uf')} · ${v('cep')}`],['Pagamento',pagTxt()],['Indicação',v('indNome')?`${v('indNome')} · ${v('indWhats')}`:'Nenhuma']];
 $('rv').innerHTML=r.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
 $('send').addEventListener('click',()=>{if(!$('aceite').checked){err(7,'Para reservar, marque que leu e aceita o termo.');return}const b=$('send');b.disabled=true;b.innerHTML='<span class="spin"></span>Enviando…';err(7);
-const payload={nome:v('nome'),whats:v('whats'),email:v('email'),objetivo:D.objetivo,foto:D.foto,autoriza:$('aut').checked,cep:v('cep'),rua:v('rua'),numero:v('numero'),compl:v('compl'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),pagamento:D.pagamento,parcelas:D.pagamento==='Boleto junto com a mensalidade'?6:D.parcelas,indNome:v('indNome'),indWhats:v('indWhats'),aceite:$('aceite').checked};
+const payload={nome:v('nome'),whats:v('whats'),email:v('email'),objetivo:D.objetivo,foto:D.foto,autoriza:$('aut').checked,cep:v('cep'),rua:v('rua'),numero:v('numero'),compl:v('compl'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),pagamento:D.pagamento,parcelas:D.parcelas,indNome:v('indNome'),indWhats:v('indWhats'),aceite:$('aceite').checked};
 const fail=()=>{b.disabled=false;b.textContent='Reservar meu kit';err(7,'Não consegui enviar. Confira sua internet e toque de novo.')};
 const ok=()=>{$('doneMsg').textContent=`Obrigado, ${v('nome').split(' ')[0]}! Em fevereiro o seu kit chega com tudo pronto para você.`;show(8)};
 if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(ok).withFailureHandler(fail).enviar(payload)}else{fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>j&&j.ok?ok():fail()).catch(fail)}});
